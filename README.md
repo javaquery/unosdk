@@ -2,7 +2,21 @@
 
 ![UnoSDK Logo](https://github.com/javaquery/unosdk/raw/master/unosdk%20list.png)
 
-**UnoSDK** is a native CLI tool for Windows that installs and manages multiple software development kits (SDKs) from various providers. Think of it as **SDKMAN for Windows**, built as a single `.exe` that runs directly in PowerShell or Command Prompt. Say goodbye to manual downloads, extractions, and environment variable configuration.
+# UnoSDK – SDKMAN Alternative for Windows
+
+**UnoSDK is a native Windows SDK version manager that brings the simplicity of SDKMAN to Windows.**
+
+Looking for an SDKMAN alternative for Windows? UnoSDK lets you install, manage, and switch between multiple versions of Java, Node.js, Python, Go, Flutter, Maven, Gradle, and other development tools directly from PowerShell or Command Prompt.
+
+Unlike traditional SDK managers that require Bash, WSL, or a Unix-like environment, UnoSDK runs natively on Windows using a single executable.
+
+- **Native Windows support:** Works directly in PowerShell and CMD.
+- **Multiple SDK management:** Manage Java, Node.js, Python, Go, Flutter, Maven, Gradle, C and C++.
+- **Version switching:** Switch between installed SDK versions with a single command.
+- **Automatic configuration:** Manages Windows PATH and environment variables.
+- **No WSL required:** No Linux subsystem or Bash environment needed.
+
+[Get Started](https://github.com/javaquery/unosdk#installation) | [View Releases](https://github.com/javaquery/unosdk/releases) | [Report an Issue](https://github.com/javaquery/unosdk/issues)
 
 [![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://golang.org/)
 [![Release](https://img.shields.io/github/v/release/javaquery/unosdk?style=flat&logo=github)](https://github.com/javaquery/unosdk/releases/latest)
