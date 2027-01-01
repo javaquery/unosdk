@@ -251,12 +251,26 @@ unosdk uninstall java amazoncorretto 21
 unosdk uninstall java openjdk 17 --force
 ```
 
-### Update SDK Registry
+### Update SDKs
 
 ```powershell
-# Refresh the list of available SDKs
-unosdk update
+# Update the installed Java SDK to Java 21
+unosdk update java --version 21
+
+# Update Go or Python to its latest available version
+unosdk update go
+unosdk update python
 ```
+
+`unosdk update` is for SDKs. Updating an SDK is not implemented yet; these
+examples show the intended command syntax. Run `unosdk self-update` to download
+and replace the UnoSDK CLI itself. UnoSDK checks GitHub for its latest release
+on first use and saves that version under your user configuration directory.
+Later commands use the saved version to show an update notice.
+
+### Support UnoSDK
+
+[Buy me a coffee](https://github.com/javaquery/unosdk) if UnoSDK is useful to you.
 
 ## Configuration
 

@@ -2,6 +2,7 @@ package cli
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/spf13/cobra"
 )
@@ -48,6 +49,14 @@ Examples:
 
   # Show installed SDKs
   unosdk list --installed`,
+	PersistentPreRun: func(cmd *cobra.Command, args []string) {
+		checkForUnoSDKUpdate(cmd)
+	},
+	PersistentPostRun: func(cmd *cobra.Command, args []string) {
+		if !isQuiet(cmd) {
+			fmt.Fprintln(os.Stderr, "Buy me a coffee: https://github.com/javaquery/unosdk")
+		}
+	},
 }
 
 // Execute runs the root command

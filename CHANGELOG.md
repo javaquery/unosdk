@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.4.1] - 2027-01-01
 
+### Added
+- Automatic GitHub release checks with a per-user cached version and update notices across CLI commands
+- `unosdk self-update` to download and replace the current Windows UnoSDK binary
+- A "Buy me a coffee" sponsor notice linking to the UnoSDK GitHub repository page
+
 ### Updated
 - Amazon Corretto Java: added Java 27.0.1.1.4 as the latest supported version
 - OpenJDK (Eclipse Temurin): added Java 27.0.1.1 (jdk-27.0.1.1+4) as the latest supported version
