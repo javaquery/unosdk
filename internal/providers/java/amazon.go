@@ -32,6 +32,7 @@ func (p *AmazonCorrettoProvider) Type() models.SDKType {
 func (p *AmazonCorrettoProvider) GetVersions(ctx context.Context) ([]string, error) {
 	// In a real implementation, this would fetch from Amazon's API or website
 	return []string{
+		"27.0.1.1.4",
 		"25.0.2",
 		"21.0.10",
 		"17.0.18",
@@ -41,7 +42,7 @@ func (p *AmazonCorrettoProvider) GetVersions(ctx context.Context) ([]string, err
 }
 
 func (p *AmazonCorrettoProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "25.0.2", nil
+	return "27.0.1.1.4", nil
 }
 
 func (p *AmazonCorrettoProvider) GetDownloadURL(version string, arch string) (string, error) {
@@ -58,6 +59,8 @@ func (p *AmazonCorrettoProvider) GetDownloadURL(version string, arch string) (st
 	
 	var majorVersion string
 	switch version {
+	case "27.0.1.1.4", "27":
+		majorVersion = "27"
 	case "25.0.2", "25":
 		majorVersion = "25"
 	case "21.0.10", "21":

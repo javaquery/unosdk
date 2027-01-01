@@ -36,13 +36,13 @@ func TestGraalVMProvider_GetVersions(t *testing.T) {
 	// Check if latest version is present
 	found := false
 	for _, v := range versions {
-		if v == "25.0.2" {
+		if v == "25.6.5.1" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Error("GetVersions() should contain version 25.0.2")
+		t.Error("GetVersions() should contain version 25.6.5.1")
 	}
 }
 
@@ -55,8 +55,8 @@ func TestGraalVMProvider_GetLatestVersion(t *testing.T) {
 		t.Fatalf("GetLatestVersion() error = %v", err)
 	}
 	
-	if version != "25.0.2" {
-		t.Errorf("GetLatestVersion() = %v, want %v", version, "25.0.2")
+	if version != "25.6.5.1" {
+		t.Errorf("GetLatestVersion() = %v, want %v", version, "25.6.5.1")
 	}
 }
 
@@ -71,10 +71,24 @@ func TestGraalVMProvider_GetDownloadURL(t *testing.T) {
 		wantErr bool
 	}{
 		{
+			name:    "GraalVM 25.6.5.1 amd64 architecture",
+			version: "25.6.5.1",
+			arch:    "amd64",
+			want:    "https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1_windows-x64_bin.zip",
+			wantErr: false,
+		},
+		{
 			name:    "GraalVM 25 amd64 architecture",
+			version: "25",
+			arch:    "amd64",
+			want:    "https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1_windows-x64_bin.zip",
+			wantErr: false,
+		},
+		{
+			name:    "GraalVM 25.0.2 amd64 architecture",
 			version: "25.0.2",
 			arch:    "amd64",
-			want:    "https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.0/graalvm-community-jdk-25.0.0_windows-x64_bin.zip",
+			want:    "https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_windows-x64_bin.zip",
 			wantErr: false,
 		},
 		{

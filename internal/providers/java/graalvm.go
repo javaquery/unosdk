@@ -30,10 +30,11 @@ func (p *GraalVMProvider) Type() models.SDKType {
 }
 
 func (p *GraalVMProvider) GetVersions(ctx context.Context) ([]string, error) {
-	// Latest GraalVM versions for JDK 25, 21, 17, and 11
+	// Latest GraalVM versions for supported JDK release lines
 	return []string{
-		"25.0.2", // GraalVM 25.0.2 for JDK 25
-		"25",     // Simplified: Latest GraalVM for JDK 25
+		"25.6.5.1", // Latest GraalVM 25 innovation release for JDK 25
+		"25.0.2",   // GraalVM 25.0.2 for JDK 25
+		"25",       // Simplified: Latest GraalVM for JDK 25
 		"21.0.2", // GraalVM 21.0.2 for JDK 21
 		"21",     // Simplified: Latest GraalVM for JDK 21
 		"17.0.9", // GraalVM 17.0.9 for JDK 17
@@ -42,7 +43,7 @@ func (p *GraalVMProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *GraalVMProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "25.0.2", nil
+	return "25.6.5.1", nil
 }
 
 func (p *GraalVMProvider) GetDownloadURL(version string, arch string) (string, error) {
@@ -57,15 +58,21 @@ func (p *GraalVMProvider) GetDownloadURL(version string, arch string) (string, e
 	}
 
 	// GraalVM download URLs
-	var graalVersion string
+	var graalVersion, releaseTag string
 	
 	switch version {
-	case "25.0.2", "25":
-		graalVersion = "25.0.0"
+	case "25.6.5.1", "25":
+		graalVersion = "25i6-25.0.5.1"
+		releaseTag = "graal-25.6.5.1"
+	case "25.0.2":
+		graalVersion = "25.0.2"
+		releaseTag = "jdk-25.0.2"
 	case "21.0.2", "21":
 		graalVersion = "21.0.2"
+		releaseTag = "jdk-21.0.2"
 	case "17.0.9", "17":
 		graalVersion = "17.0.9"
+		releaseTag = "jdk-17.0.9"
 	default:
 		return "", fmt.Errorf("unsupported version: %s", version)
 	}
@@ -73,9 +80,6 @@ func (p *GraalVMProvider) GetDownloadURL(version string, arch string) (string, e
 	// Format: graalvm-community-jdk-{graalVersion}_windows-{arch}_bin.zip
 	// Example: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_windows-x64_bin.zip
 	fileName := fmt.Sprintf("graalvm-community-jdk-%s_windows-%s_bin.zip", graalVersion, arch)
-	
-	// GraalVM uses a tag format like "jdk-25.0.2"
-	releaseTag := fmt.Sprintf("jdk-%s", graalVersion)
 	
 	return fmt.Sprintf("https://github.com/graalvm/graalvm-ce-builds/releases/download/%s/%s", releaseTag, fileName), nil
 }

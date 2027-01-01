@@ -31,6 +31,7 @@ func (p *OpenJDKProvider) Type() models.SDKType {
 
 func (p *OpenJDKProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"27.0.1.1",
 		"25.0.2",
 		"21.0.10",
 		"17.0.18",
@@ -40,7 +41,7 @@ func (p *OpenJDKProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *OpenJDKProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "25.0.2", nil
+	return "27.0.1.1", nil
 }
 
 func (p *OpenJDKProvider) GetDownloadURL(version string, arch string) (string, error) {
@@ -58,6 +59,10 @@ func (p *OpenJDKProvider) GetDownloadURL(version string, arch string) (string, e
 	var repoName, releaseTag, fileName string
 	
 	switch version {
+	case "27.0.1.1", "27":
+		repoName = "temurin27-binaries"
+		releaseTag = "jdk-27.0.1.1+4"
+		fileName = fmt.Sprintf("OpenJDK27U-jdk_%s_windows_hotspot_27.0.1.1_4.zip", arch)
 	case "25.0.2", "25":
 		repoName = "temurin25-binaries"
 		releaseTag = "jdk-25.0.2+10"

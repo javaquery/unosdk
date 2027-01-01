@@ -36,13 +36,13 @@ func TestOpenJDKProvider_GetVersions(t *testing.T) {
 	// Check if latest version is present
 	found := false
 	for _, v := range versions {
-		if v == "25.0.2" {
+		if v == "27.0.1.1" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Error("GetVersions() should contain version 25.0.2")
+		t.Error("GetVersions() should contain version 27.0.1.1")
 	}
 }
 
@@ -55,8 +55,8 @@ func TestOpenJDKProvider_GetLatestVersion(t *testing.T) {
 		t.Fatalf("GetLatestVersion() error = %v", err)
 	}
 	
-	if version != "25.0.2" {
-		t.Errorf("GetLatestVersion() = %v, want %v", version, "25.0.2")
+	if version != "27.0.1.1" {
+		t.Errorf("GetLatestVersion() = %v, want %v", version, "27.0.1.1")
 	}
 }
 
@@ -70,6 +70,13 @@ func TestOpenJDKProvider_GetDownloadURL(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
+		{
+			name:    "JDK 27 x64 architecture",
+			version: "27.0.1.1",
+			arch:    "x64",
+			want:    "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1+4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+			wantErr: false,
+		},
 		{
 			name:    "JDK 25 x64 architecture",
 			version: "25.0.2",
