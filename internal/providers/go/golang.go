@@ -31,6 +31,12 @@ func (p *GoProvider) Type() models.SDKType {
 
 func (p *GoProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"1.27.5",
+		"1.27.4",
+		"1.27.3",
+		"1.27.2",
+		"1.27.1",
+		"1.27.0",
 		"1.26.1",
 		"1.26.0",
 		"1.25.8",
@@ -60,7 +66,7 @@ func (p *GoProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *GoProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "1.26.1", nil
+	return "1.27.5", nil
 }
 
 func (p *GoProvider) GetDownloadURL(version string, arch string) (string, error) {

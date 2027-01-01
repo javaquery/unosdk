@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2027-01-01
+
+### Updated
+- Amazon Corretto Java: added Java 27.0.1.1.4 as the latest supported version
+- OpenJDK (Eclipse Temurin): added Java 27.0.1.1 (jdk-27.0.1.1+4) as the latest supported version
+- GraalVM Community: updated the latest supported version to 25.6.5.1 (JDK 25)
+- Go: added the Go 1.27 release series (1.27.0–1.27.5), with 1.27.5 as the latest version
+- Python: added 3.15.3, 3.14.11, 3.13.18, 3.12.16, and 3.11.18 while retaining previously supported releases
+- Flutter SDK: updated the latest stable version from 3.41.5 to 3.50.4 and retained 3.41.5
+- Gradle: updated the latest supported version from 9.4.1 to 9.9.4
+- Apache Maven: updated the latest supported version from 3.9.14 to 3.10.3
+- Node.js: updated supported versions to 26.15.1, 24.24.0, and 22.24.0 while retaining previous versions, including 20.20.1
+- C/C++ MinGW-w64: added GCC 16.2.0 as the latest supported compiler version
+
 ## [1.3.1] - 2026-11-24
 
 ### Added

@@ -33,16 +33,17 @@ func TestFlutterProvider_GetVersions(t *testing.T) {
 		t.Error("GetVersions() returned empty list")
 	}
 	
-	// Check if latest version is present
-	found := false
-	for _, v := range versions {
-		if v == "3.41.5" {
-			found = true
-			break
+	for _, want := range []string{"3.50.4", "3.41.5"} {
+		found := false
+		for _, v := range versions {
+			if v == want {
+				found = true
+				break
+			}
 		}
-	}
-	if !found {
-		t.Error("GetVersions() should contain version 3.41.5")
+		if !found {
+			t.Errorf("GetVersions() should contain version %s", want)
+		}
 	}
 	
 	// Check if "latest" is present
@@ -67,8 +68,8 @@ func TestFlutterProvider_GetLatestVersion(t *testing.T) {
 		t.Fatalf("GetLatestVersion() error = %v", err)
 	}
 	
-	if version != "3.41.5" {
-		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.41.5")
+	if version != "3.50.4" {
+		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.50.4")
 	}
 }
 
@@ -83,10 +84,10 @@ func TestFlutterProvider_GetDownloadURL(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "Flutter 3.41.5 x64 architecture",
-			version: "3.41.5",
+			name:    "Flutter 3.50.4 x64 architecture",
+			version: "3.50.4",
 			arch:    "x64",
-			want:    "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.41.5-stable.zip",
+			want:    "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip",
 			wantErr: false,
 		},
 		{
@@ -104,10 +105,10 @@ func TestFlutterProvider_GetDownloadURL(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name:    "Flutter latest version resolves to 3.41.5",
+			name:    "Flutter latest version resolves to 3.50.4",
 			version: "latest",
 			arch:    "x64",
-			want:    "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.41.5-stable.zip",
+			want:    "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip",
 			wantErr: false,
 		},
 	}
@@ -128,7 +129,7 @@ func TestFlutterProvider_GetDownloadURL(t *testing.T) {
 
 func TestFlutterProvider_GetDefaultInstallPath(t *testing.T) {
 	provider := NewFlutterProvider()
-	version := "3.41.5"
+	version := "3.50.4"
 	
 	path := provider.GetDefaultInstallPath(version)
 	if path == "" {
@@ -154,7 +155,7 @@ func TestFlutterProvider_Validate(t *testing.T) {
 	}{
 		{
 			name:    "valid version",
-			version: "3.41.5",
+			version: "3.50.4",
 			wantErr: false,
 		},
 		{

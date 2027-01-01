@@ -38,16 +38,16 @@ func TestMinGWProvider_GetVersions(t *testing.T) {
 	if len(versions) == 0 {
 		t.Error("expected at least one version")
 	}
-	// Check that 15.2.0 is in the list
+	// Check that 16.2.0 is in the list
 	found := false
 	for _, v := range versions {
-		if v == "15.2.0" {
+		if v == "16.2.0" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Error("expected version 15.2.0 to be in the list")
+		t.Error("expected version 16.2.0 to be in the list")
 	}
 }
 
@@ -57,8 +57,8 @@ func TestMinGWProvider_GetLatestVersion(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if latest != "15.2.0" {
-		t.Errorf("expected latest version '15.2.0', got '%s'", latest)
+	if latest != "16.2.0" {
+		t.Errorf("expected latest version '16.2.0', got '%s'", latest)
 	}
 }
 
@@ -71,7 +71,7 @@ func TestMinGWProvider_GetDownloadURL(t *testing.T) {
 		expected string
 		hasError bool
 	}{
-		{"15.2.0", "x64", "winlibs-x86_64", false},
+		{"16.2.0", "x64", "winlibs-x86_64", false},
 		{"14.2.0", "x64", "winlibs-x86_64", false},
 		{"14.2.0", "amd64", "winlibs-x86_64", false},
 		{"14.2.0", "x86", "winlibs-i686", false},

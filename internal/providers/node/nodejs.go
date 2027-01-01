@@ -31,14 +31,17 @@ func (p *NodeJSProvider) Type() models.SDKType {
 
 func (p *NodeJSProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"26.15.1",
+		"24.24.0",
 		"24.14.0",
+		"22.24.0",
 		"22.22.1",
 		"20.20.1",
 	}, nil
 }
 
 func (p *NodeJSProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "24.14.0", nil
+	return "26.15.1", nil
 }
 
 func (p *NodeJSProvider) GetDownloadURL(version string, arch string) (string, error) {

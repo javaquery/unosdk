@@ -8,6 +8,7 @@ import "fmt"
 // Versions returns all available MinGW-w64 GCC versions
 func Versions() []string {
 	return []string{
+		"16.2.0",
 		"15.2.0",
 		"14.2.0",
 		"14.1.0",
@@ -24,13 +25,17 @@ func Versions() []string {
 
 // LatestVersion returns the latest stable MinGW-w64 GCC version
 func LatestVersion() string {
-	return "15.2.0"
+	return "16.2.0"
 }
 
 // DownloadURLs returns the download URL mapping for all versions and architectures
 // Using .zip format for native Go support (no external 7z tool needed)
 func DownloadURLs() map[string]map[string]string {
 	return map[string]map[string]string{
+		"16.2.0": {
+			"x86_64": "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip",
+			"i686":   "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-i686-posix-dwarf-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip",
+		},
 		"15.2.0": {
 			"x86_64": "https://github.com/brechtsanders/winlibs_mingw/releases/download/15.2.0posix-13.0.0-ucrt-r5/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64ucrt-13.0.0-r5.zip",
 			"i686":   "https://github.com/brechtsanders/winlibs_mingw/releases/download/15.2.0posix-13.0.0-ucrt-r5/winlibs-i686-posix-dwarf-gcc-15.2.0-mingw-w64ucrt-13.0.0-r5.zip",

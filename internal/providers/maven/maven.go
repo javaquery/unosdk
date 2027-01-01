@@ -31,6 +31,7 @@ func (p *MavenProvider) Type() models.SDKType {
 
 func (p *MavenProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"3.10.3",
 		"3.9.14",
 		"3.9.13",
 		"3.9.12",
@@ -43,7 +44,7 @@ func (p *MavenProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *MavenProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "3.9.14", nil
+	return "3.10.3", nil
 }
 
 func (p *MavenProvider) GetDownloadURL(version string, arch string) (string, error) {
@@ -54,6 +55,9 @@ func (p *MavenProvider) GetDownloadURL(version string, arch string) (string, err
 	// Extract major.minor version for URL path
 	var majorMinor string
 	switch version {
+	case "3.10.3":
+		majorMinor = version
+		baseURL = "https://dlcdn.apache.org/maven/maven-3"
 	case "3.9.14", "3.9.13", "3.9.12", "3.9.11", "3.9.10", "3.9.9":
 		majorMinor = version
 	case "3.8.9":

@@ -32,6 +32,7 @@ func (p *FlutterProvider) Type() models.SDKType {
 func (p *FlutterProvider) GetVersions(ctx context.Context) ([]string, error) {
 	// Flutter stable releases
 	return []string{
+		"3.50.4",
 		"3.41.5",
 		"3.38.10",
 		"3.35.7",
@@ -44,7 +45,7 @@ func (p *FlutterProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *FlutterProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "3.41.5", nil
+	return "3.50.4", nil
 }
 
 func (p *FlutterProvider) GetDownloadURL(version string, arch string) (string, error) {
@@ -53,7 +54,7 @@ func (p *FlutterProvider) GetDownloadURL(version string, arch string) (string, e
 	
 	// Handle "latest" version
 	if version == "latest" {
-		version = "3.41.5"
+		version = "3.50.4"
 	}
 
 	// Flutter download URLs format: https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_{version}-stable.zip

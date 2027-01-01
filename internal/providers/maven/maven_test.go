@@ -36,13 +36,13 @@ func TestMavenProvider_GetVersions(t *testing.T) {
 	// Check if latest version is present
 	found := false
 	for _, v := range versions {
-		if v == "3.9.14" {
+		if v == "3.10.3" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Error("GetVersions() should contain version 3.9.14")
+		t.Error("GetVersions() should contain version 3.10.3")
 	}
 }
 
@@ -55,8 +55,8 @@ func TestMavenProvider_GetLatestVersion(t *testing.T) {
 		t.Fatalf("GetLatestVersion() error = %v", err)
 	}
 	
-	if version != "3.9.14" {
-		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.9.14")
+	if version != "3.10.3" {
+		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.10.3")
 	}
 }
 
@@ -71,10 +71,10 @@ func TestMavenProvider_GetDownloadURL(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "valid version 3.9.14",
-			version: "3.9.14",
+			name:    "valid version 3.10.3",
+			version: "3.10.3",
 			arch:    "x64",
-			want:    "https://archive.apache.org/dist/maven/maven-3/3.9.14/binaries/apache-maven-3.9.14-bin.zip",
+			want:    "https://dlcdn.apache.org/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip",
 			wantErr: false,
 		},
 		{
@@ -117,7 +117,7 @@ func TestMavenProvider_GetDownloadURL(t *testing.T) {
 func TestMavenProvider_GetDownloadURL_ContainsBinariesPath(t *testing.T) {
 	provider := NewMavenProvider()
 	
-	url, err := provider.GetDownloadURL("3.9.14", "x64")
+	url, err := provider.GetDownloadURL("3.10.3", "x64")
 	if err != nil {
 		t.Fatalf("GetDownloadURL() error = %v", err)
 	}
@@ -159,7 +159,7 @@ func TestMavenProvider_Validate(t *testing.T) {
 
 func TestMavenProvider_GetDefaultInstallPath(t *testing.T) {
 	provider := NewMavenProvider()
-	version := "3.9.14"
+	version := "3.10.3"
 
 	path := provider.GetDefaultInstallPath(version)
 	if path == "" {

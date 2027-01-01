@@ -31,15 +31,20 @@ func (p *PythonProvider) Type() models.SDKType {
 
 func (p *PythonProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"3.15.3",
+		"3.14.11",
 		"3.14.3",
+		"3.13.18",
 		"3.13.12",
+		"3.12.16",
 		"3.12.13",
+		"3.11.18",
 		"3.11.15",
 	}, nil
 }
 
 func (p *PythonProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "3.14.3", nil
+	return "3.15.3", nil
 }
 
 func (p *PythonProvider) GetDownloadURL(version string, arch string) (string, error) {

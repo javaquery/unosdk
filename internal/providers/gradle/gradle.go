@@ -31,6 +31,7 @@ func (p *GradleProvider) Type() models.SDKType {
 
 func (p *GradleProvider) GetVersions(ctx context.Context) ([]string, error) {
 	return []string{
+		"9.9.4",
 		"9.4.1",
 		"9.4.0",
 		"9.3.1",
@@ -77,7 +78,7 @@ func (p *GradleProvider) GetVersions(ctx context.Context) ([]string, error) {
 }
 
 func (p *GradleProvider) GetLatestVersion(ctx context.Context) (string, error) {
-	return "9.4.1", nil
+	return "9.9.4", nil
 }
 
 func (p *GradleProvider) GetDownloadURL(version string, arch string) (string, error) {

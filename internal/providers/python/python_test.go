@@ -33,16 +33,17 @@ func TestPythonProvider_GetVersions(t *testing.T) {
 		t.Error("GetVersions() returned empty list")
 	}
 	
-	// Check if latest version is present
-	found := false
-	for _, v := range versions {
-		if v == "3.14.3" {
-			found = true
-			break
+	for _, want := range []string{"3.15.3", "3.14.3", "3.13.12", "3.12.13", "3.11.15"} {
+		found := false
+		for _, v := range versions {
+			if v == want {
+				found = true
+				break
+			}
 		}
-	}
-	if !found {
-		t.Error("GetVersions() should contain version 3.14.3")
+		if !found {
+			t.Errorf("GetVersions() should contain version %s", want)
+		}
 	}
 }
 
@@ -55,8 +56,8 @@ func TestPythonProvider_GetLatestVersion(t *testing.T) {
 		t.Fatalf("GetLatestVersion() error = %v", err)
 	}
 	
-	if version != "3.14.3" {
-		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.14.3")
+	if version != "3.15.3" {
+		t.Errorf("GetLatestVersion() = %v, want %v", version, "3.15.3")
 	}
 }
 
@@ -71,31 +72,31 @@ func TestPythonProvider_GetDownloadURL(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:    "Python 3.14.3 amd64 architecture",
-			version: "3.14.3",
+			name:    "Python 3.15.3 amd64 architecture",
+			version: "3.15.3",
 			arch:    "amd64",
-			want:    "https://www.python.org/ftp/python/3.14.3/python-3.14.3-amd64.exe",
+			want:    "https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe",
 			wantErr: false,
 		},
 		{
-			name:    "Python 3.13.12 amd64 architecture",
-			version: "3.13.12",
+			name:    "Python 3.14.11 amd64 architecture",
+			version: "3.14.11",
 			arch:    "amd64",
-			want:    "https://www.python.org/ftp/python/3.13.12/python-3.13.12-amd64.exe",
+			want:    "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe",
 			wantErr: false,
 		},
 		{
-			name:    "Python 3.12.13 default architecture",
-			version: "3.12.13",
+			name:    "Python 3.13.18 default architecture",
+			version: "3.13.18",
 			arch:    "",
-			want:    "https://www.python.org/ftp/python/3.12.13/python-3.12.13-amd64.exe",
+			want:    "https://www.python.org/ftp/python/3.13.18/python-3.13.18-amd64.exe",
 			wantErr: false,
 		},
 		{
-			name:    "Python 3.11.15 amd64 architecture",
-			version: "3.11.15",
+			name:    "Python 3.12.16 amd64 architecture",
+			version: "3.12.16",
 			arch:    "amd64",
-			want:    "https://www.python.org/ftp/python/3.11.15/python-3.11.15-amd64.exe",
+			want:    "https://www.python.org/ftp/python/3.12.16/python-3.12.16-amd64.exe",
 			wantErr: false,
 		},
 	}
@@ -116,7 +117,7 @@ func TestPythonProvider_GetDownloadURL(t *testing.T) {
 
 func TestPythonProvider_GetDefaultInstallPath(t *testing.T) {
 	provider := NewPythonProvider()
-	version := "3.14.3"
+	version := "3.15.3"
 	
 	path := provider.GetDefaultInstallPath(version)
 	if path == "" {
@@ -142,7 +143,7 @@ func TestPythonProvider_Validate(t *testing.T) {
 	}{
 		{
 			name:    "valid version",
-			version: "3.14.3",
+			version: "3.15.3",
 			wantErr: false,
 		},
 		{
